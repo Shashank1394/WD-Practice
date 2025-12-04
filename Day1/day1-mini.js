@@ -1,16 +1,40 @@
 // day1-mini.js
 
 // Option A: add to Array.prototype
-Array.prototype.myMap = function (callback /*, thisArg */) {
-  // implement
+Array.prototype.myMap = function (callback, thisArg) {
+  const result = [];
+  for (let i = 0; i < this.length; i++)
+    if (i in this) result.push(callback.call(thisArg, this[i], i, this));
+  return result;
 };
 
-Array.prototype.myFilter = function (callback /*, thisArg */) {
-  // implement
+Array.prototype.myFilter = function (callback, thisArg) {
+  const result = [];
+  for (let i = 0; i < this.length; i++)
+    for (i in this)
+      if (callback.call(thisArg, this[i], i, this)) result.push(this[i]);
+  return result;
 };
 
-Array.prototype.myReduce = function (callback /*, initialValue */) {
-  // implement
+Array.prototype.myReduce = function (callback, initialValue) {
+  let i = 0;
+  let accumulator;
+
+  if (arguments.length > 1) {
+    accumulator = initialValue;
+  } else {
+    while (i < this.length && !(i in this)) i++;
+    if (i >= this.length) {
+      throw new TypeError("Reduce of empty array with no initial value");
+    }
+    accumulator = this[i];
+    i++;
+  }
+
+  for (; i < this.length; i++)
+    if (i in this) accumulator = callback(accumulator, this[i], i, this);
+
+  return accumulator;
 };
 
 // Tests
