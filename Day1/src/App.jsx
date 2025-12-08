@@ -1,10 +1,9 @@
-import { useState } from "react";
-import Filters from "./components/Filters";
+import { useEffect, useMemo, useState } from "react";
 import Header from "./components/Header";
 import TaskInput from "./components/TaskInput";
 import TaskList from "./components/TaskList";
-import { useEffect } from "react";
-import { useMemo } from "react";
+import Filters from "./components/Filters";
+import "./index.css"; // make sure this path matches your setup
 
 const STORAGE_KEY = "tasks:v1";
 
@@ -20,6 +19,7 @@ export default function App() {
 
   const [filter, setFilter] = useState("all"); // "all" | "active" | "completed"
 
+  // persist tasks
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
@@ -50,6 +50,12 @@ export default function App() {
     setTasks((prev) => prev.filter((t) => t.id !== id));
   };
 
+  const editTask = (id, newText) => {
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, text: newText.trim() } : t))
+    );
+  };
+
   const clearCompleted = () => {
     setTasks((prev) => prev.filter((t) => !t.completed));
   };
@@ -61,11 +67,15 @@ export default function App() {
   }, [tasks, filter]);
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 flex items-start justify-center">
+    <div className="app-wrapper">
       <div className="w-full max-w-2xl">
-        <Header />
-        <div className="bg-white shadow rounded p-6">
+        <div className="centered-header">
+          <Header />
+        </div>
+
+        <div className="app-card">
           <TaskInput onAdd={addTask} />
+
           <div className="mt-4">
             <Filters filter={filter} setFilter={setFilter} />
           </div>
@@ -75,18 +85,17 @@ export default function App() {
               tasks={filteredTasks}
               onToggle={toggleTask}
               onDelete={deleteTask}
+              onEdit={editTask}
             />
+
             <div className="flex items-center justify-between mt-4">
-              <p className="text-sm text-gray-600">
-                {tasks.length} total・
+              <p className="muted">
+                {tasks.length} total ·{" "}
                 {tasks.filter((t) => !t.completed).length} active
               </p>
               <div className="flex items-center gap-3">
-                <button
-                  className="text-sm px-3 py-1 rounded bg-red-50 text-red-700 hover:bg-red-100"
-                  onClick={clearCompleted}
-                >
-                  Clear Completed
+                <button className="btn-danger" onClick={clearCompleted}>
+                  Clear completed
                 </button>
               </div>
             </div>
