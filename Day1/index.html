@@ -1,78 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>EGC — Landing</title>
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager - Day1</title>
   </head>
   <body>
-    <div class="page-bg">
-      <div class="hero-panel">
-        <header class="site-header container">
-          <div class="logo">EGC</div>
-
-          <nav class="nav">
-            <a class="nav__link" href="#">Product</a>
-            <a class="nav__link" href="#">Solutions</a>
-            <a class="nav__link" href="#">Enterprise</a>
-            <a class="nav__link" href="#">Resources</a>
-            <a class="nav__link" href="#">Pricing</a>
-          </nav>
-
-          <div class="header-cta">
-            <a class="btn btn--outline" href="#contact">Contact Us</a>
-          </div>
-        </header>
-
-        <section class="hero-row container">
-          <div class="hero-content">
-            <h1 class="hero-title">
-              More growth, <span class="accent">less work</span><br />
-              Get your time back
-            </h1>
-
-            <p class="hero-sub">
-              Time is money, and our automation solutions help you save both.
-              Automate your most repetitive tasks, reduce operational costs, and
-              watch your team's productivity soar.
-            </p>
-
-            <div class="hero-actions">
-              <a class="btn btn--primary" href="#get-started"
-                >Take Control of Your Time Now</a
-              >
-            </div>
-          </div>
-
-          <div class="hero-visual" aria-hidden="true">
-            <!-- optional hero mock image (replace with product illustration) -->
-            <div class="hero-mock">
-              <!-- purely decorative; can be replaced with an <img> -->
-              <svg
-                width="340"
-                height="240"
-                viewBox="0 0 340 240"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="g" x1="0" x2="1">
-                    <stop offset="0" stop-color="#2c1b3f" />
-                    <stop offset="1" stop-color="#3b2a58" />
-                  </linearGradient>
-                </defs>
-                <rect rx="14" ry="14" width="340" height="240" fill="url(#g)" />
-              </svg>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
