@@ -3,7 +3,7 @@ import Header from "./components/Header";
 import TaskInput from "./components/TaskInput";
 import TaskList from "./components/TaskList";
 import Filters from "./components/Filters";
-import "./index.css"; // make sure this path matches your setup
+import "./index.css";
 
 const STORAGE_KEY = "tasks:v1";
 
@@ -95,7 +95,7 @@ export default function App() {
               </p>
               <div className="flex items-center gap-3">
                 <button className="btn-danger" onClick={clearCompleted}>
-                  Clear completed
+                  Clear Completed
                 </button>
               </div>
             </div>
