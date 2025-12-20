@@ -1,12 +1,43 @@
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import TaskItem from "./components/TaskItem";
 
+function tasksReducer(state, action) {
+  switch (action.type) {
+    case "ADD_TASK":
+      return [
+        ...state,
+        {
+          id: crypto.randomUUID(),
+          text: action.payload,
+          completed: false,
+        },
+      ];
+
+    case "DELETE_TASK":
+      return state.filter((task) => task.id !== action.payload);
+
+    case "TOGGLE_TASK":
+      return state.map((task) =>
+        task.id === action.payload
+          ? { ...task, completed: !task.completed }
+          : task
+      );
+
+    case "CLEAR_COMPLETED":
+      return state.filter((task) => !task.completed);
+
+    default:
+      return state;
+  }
+}
+
 export default function App() {
-  const [tasks, setTasks] = useState(() => {
+  const initialTasks = (() => {
     const stored = localStorage.getItem("tasks");
     return stored ? JSON.parse(stored) : [];
-  });
+  })();
 
+  const [tasks, dispatch] = useReducer(tasksReducer, initialTasks);
   const [value, setValue] = useState("");
 
   useEffect(() => {
@@ -17,27 +48,30 @@ export default function App() {
     e.preventDefault();
     if (!value.trim()) return;
 
-    setTasks([
-      ...tasks,
-      { id: crypto.randomUUID(), text: value, completed: false },
-    ]);
+    dispatch({
+      type: "ADD_TASK",
+      payload: value,
+    });
+
     setValue("");
   };
 
   const handleDelete = (id) => {
-    setTasks(tasks.filter((t) => t.id !== id));
+    dispatch({
+      type: "DELETE_TASK",
+      payload: id,
+    });
   };
 
   const handleToggle = (id) => {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
-    );
+    dispatch({
+      type: "TOGGLE_TASK",
+      payload: id,
+    });
   };
 
   const handleClear = () => {
-    setTasks(tasks.filter((t) => !t.completed));
+    dispatch({ type: "CLEAR_COMPLETED" });
   };
 
   return (
