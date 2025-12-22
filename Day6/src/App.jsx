@@ -9,6 +9,8 @@ export default function App() {
   const [value, setValue] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [editingValue, setEditingValue] = useState("");
+  const [searchValue, setSearchValue] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
   useEffect(() => {
     localStorage.setItem("notes", JSON.stringify(notes));
@@ -62,11 +64,29 @@ export default function App() {
     setEditingValue("");
   };
 
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedSearch(searchValue);
+    }, 300);
+
+    return () => clearTimeout(timeout);
+  }, [searchValue]);
+
+  const filteredNotes = notes.filter((note) =>
+    note.content.toLowerCase().includes(debouncedSearch.toLowerCase())
+  );
+
   return (
     <div>
       <div>
         <h1>Notes</h1>
       </div>
+
+      <input
+        value={searchValue}
+        placeholder="Search"
+        onChange={(e) => setSearchValue(e.target.value)}
+      />
 
       <div>
         <form onSubmit={handleSubmit}>
@@ -89,7 +109,7 @@ export default function App() {
 
       <div>
         <ul>
-          {notes.map((note) => (
+          {filteredNotes.map((note) => (
             <li key={note.id}>
               {editingId === note.id ? (
                 <textarea
@@ -124,6 +144,9 @@ export default function App() {
               </button>
             </li>
           ))}
+          {filteredNotes.length === 0 && searchValue && (
+            <p className="text-sm text-zinc-500">No matching notes found.</p>
+          )}
         </ul>
       </div>
     </div>
